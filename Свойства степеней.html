@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свойства степеней</title>
+<meta name="claude:search" content="Тренажёр по алгебре 7 класса на свойства степеней с натуральным показателем. Ученик вписывает показатели и числа в окошки и решает задания «верно или неверно». Восемь уровней: умножение, деление, степень степени, степень произведения и частного, отрицательные основания, десятичные дроби, вычисления, смешанные. Ошибки возвращаются похожими заданиями, в конце уровня показывается разбор.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Golos+Text:wght@400;600&family=PT+Serif&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101218);--ink:light-dark(#15171c,#eef0f5);--mute:light-dark(#5b6070,#a3a8b8);--line:light-dark(#e1e3ea,#2a2e3a);--card:light-dark(#f3f4f8,#181b24);--blue:light-dark(#2b45ff,#5a6dff);--red:#e8401a;--ok:#1d9a54}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:600;line-height:1.1;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.m{font-family:"PT Serif",serif}
+sup{font-size:.6em;position:relative;top:-.95em;vertical-align:baseline;line-height:0;margin-left:.03em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.25}
+.fr>span{padding:0 .1em}.fr>span+span{border-top:.07em solid currentColor}
+.par{display:inline-flex;align-items:center;vertical-align:middle}
+.par>i{font-style:normal;font-size:2em;line-height:1;transform:scaleX(.6)}
+.par>sup{position:static;align-self:flex-start;margin-top:-.15em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:24px 0 14px}
+.top h1{font-size:clamp(26px,4.5vw,40px)}
+.top p{margin:6px 0 0;color:var(--mute)}
+#map{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
+#map button{flex:none;background:var(--card);color:var(--ink);text-align:left;padding:8px 14px;border:2px solid transparent;line-height:1.25}
+#map button small{display:block;color:var(--mute);font-size:13px}
+#map button[aria-current=true]{border-color:var(--blue)}
+</style>
+<header class="wrap top">
+  <h1>Свойства степеней</h1>
+  <p>Тренажёр · алгебра, 7 класс · ответ вписывай в окошки, Enter — проверить</p>
+</header>
+<nav class="wrap" id="map" aria-label="Уровни"></nav>
+
+<style>
+.card{background:var(--card);border-radius:20px;padding:22px clamp(16px,3vw,32px);display:flex;flex-direction:column;gap:16px;margin-bottom:24px}
+.lh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline}
+.lh h2{font-size:clamp(19px,3vw,24px)}
+#prog{color:var(--mute);font-size:15px}
+#bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+#bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.expr{font:clamp(30px,6vw,50px)/1.5 "PT Serif",serif;text-align:center;padding:26px 0 18px;min-height:170px;display:flex;align-items:center;justify-content:center}
+.expr>div{max-width:100%}
+.in{vertical-align:middle}sup>.in{vertical-align:baseline}
+.tfq{display:block;font:600 15px "Golos Text",sans-serif;color:var(--mute);width:100%}
+.in{width:2.3em;height:1.35em;font:max(16px,.95em) "PT Serif",serif;text-align:center;border:2px solid var(--blue);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 2px}
+.expr>.in,.fr .in{width:3.4em;font-size:.75em}
+.in.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.in.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg));animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+#act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pri{background:var(--blue);color:#fff;font-weight:600;min-width:150px}
+.sec{background:transparent;color:var(--ink);border:2px solid var(--line)}
+#fb{min-height:64px;border-radius:14px;font-size:17px}
+#fb.show{padding:14px 18px;background:var(--bg);border-left:6px solid var(--blue)}
+#fb.ok{border-color:var(--ok)}#fb.no{border-color:var(--red)}
+#fb b{display:block;margin-bottom:4px}
+#fb .m{font-size:22px;line-height:2}
+</style>
+<main class="wrap">
+  <section class="card">
+    <div class="lh"><h2 id="lname"></h2><span id="prog"></span></div>
+    <div id="bar"><i></i></div>
+    <div class="expr" id="q" aria-live="polite"></div>
+    <div id="act"></div>
+    <div id="fb" aria-live="polite"></div>
+  </section>
+</main>
+
+<style>
+.cheat{padding-bottom:40px}
+.cheat details{background:var(--card);border-radius:20px;padding:6px 22px}
+.cheat summary{cursor:pointer;font:600 17px Unbounded,sans-serif;padding:14px 0;min-height:44px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;padding:6px 0 20px}
+.rules div{background:var(--bg);border-radius:14px;padding:14px 16px}
+.rules .m{font-size:24px;line-height:2;display:block}
+.rules small{color:var(--mute);font-size:14px}
+</style>
+<section class="wrap cheat">
+  <details><summary>Шпаргалка: свойства степеней</summary><div class="rules" id="rules"></div></details>
+</section>
+
+<style>
+#ov{position:fixed;inset:0;background:rgba(10,12,30,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:5;overflow:auto}
+#ov[hidden]{display:none}
+#ov>div{background:var(--bg);border-radius:22px;padding:26px;max-width:560px;width:100%;display:flex;flex-direction:column;gap:12px;max-height:100%;overflow:auto}
+#ov h3{font-size:24px}
+#ovp{margin:0;color:var(--mute)}
+#ovl{margin:0;padding-left:20px}
+#ovl li{font:20px/2.1 "PT Serif",serif}
+</style>
+<div id="ov" hidden><div role="dialog" aria-modal="true"><h3 id="ovh"></h3><p id="ovp"></p><ol id="ovl"></ol><div id="ovb" style="display:flex;gap:10px;flex-wrap:wrap"></div></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const LET=['a','b','x','y','c','m','k','n'];
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[r(0,a.length-1)];
+const fmt=v=>String(+(+v).toFixed(10)).replace('-','−').replace('.',',');
+const P=(b,e)=>`${b}<sup>${e}</sup>`;
+const Q=(b,e)=>e==1?`${b}`:P(b,e);
+const PN=(v,e)=>`${v<0||!Number.isInteger(v)?`(${fmt(v)})`:fmt(v)}<sup>${e}</sup>`;
+const I=k=>`<input class="in" data-k="${k}" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="окошко ${k+1}">`;
+const B=k=>`<sup>${I(k)}</sup>`;
+const F=(t,b)=>`<span class="fr"><span>${t}</span><span>${b}</span></span>`;
+const BIG=(inner,e)=>`<span class="par"><i>(</i>${inner}<i>)</i><sup>${e}</sup></span>`;
+const PF=(p,q,e)=>BIG(F(p,q),e);
+const two=()=>{const a=pick(LET);let b;do b=pick(LET);while(b===a);return[a,b]};
+const mul=(b,n)=>Array(n).fill(b).join(' · ');
+const FRS=[[2,3],[3,4],[1,2],[2,5],[3,5],[1,3]];
+const GOAL=10;
+
+const LV=[
+{name:'Умножение',rule:`${P('a','m')} · ${P('a','n')} = ${P('a','m+n')}`,hint:'Основания одинаковые — основание оставляем, показатели складываем.',
+g:[
+()=>{const x=pick(LET),m=r(2,9),n=r(2,9);return{q:`${P(x,m)} · ${P(x,n)} = ${x}${B(0)}`,ans:[m+n],ex:`${P(x,m)} · ${P(x,n)} = ${x}<sup>${m}+${n}</sup> = ${P(x,m+n)}`}},
+()=>{const x=pick(LET),m=r(2,9),n=r(2,9);return{q:`${P(x,m)} · ${x}${B(0)} = ${P(x,m+n)}`,ans:[n],ex:`${m} + ${n} = ${m+n}, значит, в окошке ${n}`}},
+()=>{const x=pick(LET),m=r(2,7),n=r(2,7),k=r(2,6);return{q:`${P(x,m)} · ${P(x,n)} · ${P(x,k)} = ${x}${B(0)}`,ans:[m+n+k],ex:`${x}<sup>${m}+${n}+${k}</sup> = ${P(x,m+n+k)}`}},
+()=>{const x=pick(LET),n=r(2,9);return{q:`${x} · ${P(x,n)} = ${x}${B(0)}`,ans:[n+1],ex:`${x} = ${P(x,1)}, поэтому ${x}<sup>1+${n}</sup> = ${P(x,n+1)}`}},
+()=>{const b=pick([-2,-3,-5,-7]),m=r(2,7),n=r(2,7);return{q:`${PN(b,m)} · ${PN(b,n)} = (${fmt(b)})${B(0)}`,ans:[m+n],ex:`(${fmt(b)})<sup>${m}+${n}</sup> = ${PN(b,m+n)}`}},
+()=>{const[p,q]=pick(FRS),m=r(2,7),n=r(2,7);return{q:`${PF(p,q,m)} · ${PF(p,q,n)} = ${PF(p,q,B(0))}`,ans:[m+n],ex:`${PF(p,q,`${m}+${n}`)} = ${PF(p,q,m+n)}`}},
+()=>{const d=pick([0.2,0.3,1.5,2.5]),m=r(2,7),n=r(2,7);return{q:`${PN(d,m)} · ${PN(d,n)} = (${fmt(d)})${B(0)}`,ans:[m+n],ex:`(${fmt(d)})<sup>${m}+${n}</sup> = ${PN(d,m+n)}`}}],
+t:[
+()=>{const x=pick(LET),m=r(2,6),n=r(3,6);return{q:`${P(x,m)} · ${P(x,n)} = ${P(x,m*n)}`,ans:false,ex:`Показатели складываются, а не умножаются: ${P(x,m)} · ${P(x,n)} = ${P(x,m+n)}`}},
+()=>{const x=pick(LET),m=r(2,6),n=r(3,6);return{q:`${P(x,m)} · ${P(x,n)} = ${P(x,m+n)}`,ans:true,ex:`${m} + ${n} = ${m+n}`}},
+()=>{const m=r(2,6),n=r(2,6);return{q:`${P(2,m)} · ${P(2,n)} = ${P(4,m+n)}`,ans:false,ex:`Основание не меняется: ${P(2,m)} · ${P(2,n)} = ${P(2,m+n)}`}},
+()=>{const m=r(2,6),n=r(2,6);return{q:`${PN(-3,m)} · ${PN(-3,n)} = ${PN(-3,m+n)}`,ans:true,ex:`Основание (−3) одно и то же, показатели складываются`}}]},
+
+{name:'Деление',rule:`${P('a','m')} : ${P('a','n')} = ${P('a','m−n')}`,hint:'Основания одинаковые — основание оставляем, из показателя делимого вычитаем показатель делителя.',
+g:[
+()=>{const x=pick(LET),m=r(6,13),n=r(2,m-2);return{q:`${P(x,m)} : ${P(x,n)} = ${x}${B(0)}`,ans:[m-n],ex:`${x}<sup>${m}−${n}</sup> = ${P(x,m-n)}`}},
+()=>{const x=pick(LET),m=r(6,13),n=r(2,m-2);return{q:`${F(P(x,m),P(x,n))} = ${x}${B(0)}`,ans:[m-n],ex:`${x}<sup>${m}−${n}</sup> = ${P(x,m-n)}`}},
+()=>{const x=pick(LET),m=r(6,13),n=r(2,m-2);return{q:`${P(x,m)} : ${x}${B(0)} = ${P(x,m-n)}`,ans:[n],ex:`${m} − ${n} = ${m-n}, значит, в окошке ${n}`}},
+()=>{const x=pick(LET),m=r(4,12);return{q:`${P(x,m)} : ${x} = ${x}${B(0)}`,ans:[m-1],ex:`${x} = ${P(x,1)}, поэтому ${x}<sup>${m}−1</sup> = ${P(x,m-1)}`}},
+()=>{const d=pick([0.3,0.7,1.5,2.4]),m=r(6,12),n=r(2,m-2);return{q:`${PN(d,m)} : ${PN(d,n)} = (${fmt(d)})${B(0)}`,ans:[m-n],ex:`(${fmt(d)})<sup>${m}−${n}</sup> = ${PN(d,m-n)}`}},
+()=>{const b=pick([-2,-4,-6]),m=r(6,12),n=r(2,m-2);return{q:`${F(PN(b,m),PN(b,n))} = (${fmt(b)})${B(0)}`,ans:[m-n],ex:`(${fmt(b)})<sup>${m}−${n}</sup> = ${PN(b,m-n)}`}},
+()=>{const[p,q]=pick(FRS),m=r(6,12),n=r(2,m-2);return{q:`${PF(p,q,m)} : ${PF(p,q,n)} = ${PF(p,q,B(0))}`,ans:[m-n],ex:`${PF(p,q,`${m}−${n}`)} = ${PF(p,q,m-n)}`}}],
+t:[
+()=>{const x=pick(LET),n=r(3,4),m=n*r(2,4);return{q:`${P(x,m)} : ${P(x,n)} = ${P(x,m/n)}`,ans:false,ex:`Показатели вычитаются, а не делятся: ${P(x,m)} : ${P(x,n)} = ${P(x,m-n)}`}},
+()=>{const x=pick(LET),m=r(3,12);return{q:`${P(x,m)} : ${P(x,m)} = 0`,ans:false,ex:`Выражение, делённое само на себя, равно 1: ${x}<sup>${m}−${m}</sup> = ${P(x,0)} = 1`}},
+()=>{const x=pick(LET),m=r(6,12),n=r(2,m-2);return{q:`${P(x,m)} : ${P(x,n)} = ${P(x,m-n)}`,ans:true,ex:`${m} − ${n} = ${m-n}`}}]},
+
+{name:'Степень степени',rule:`(${P('a','m')})<sup>n</sup> = ${P('a','m·n')}`,hint:'Степень возводим в степень — основание оставляем, показатели перемножаем.',
+g:[
+()=>{const x=pick(LET),m=r(2,6),n=r(2,5);return{q:`(${P(x,m)})<sup>${n}</sup> = ${x}${B(0)}`,ans:[m*n],ex:`(${P(x,m)})<sup>${n}</sup> = ${x}<sup>${m}·${n}</sup> = ${P(x,m*n)}`}},
+()=>{const x=pick(LET),m=r(2,6),n=r(2,5);return{q:`(${x}${B(0)})<sup>${n}</sup> = ${P(x,m*n)}`,ans:[m],ex:`${m} · ${n} = ${m*n}, значит, в окошке ${m}`}},
+()=>{const x=pick(LET),m=r(2,6),n=r(2,5);return{q:`(${P(x,m)})${B(0)} = ${P(x,m*n)}`,ans:[n],ex:`${m} · ${n} = ${m*n}, значит, в окошке ${n}`}},
+()=>{const x=pick(LET),m=r(2,5),n=r(2,4),k=r(2,7);return{q:`(${P(x,m)})<sup>${n}</sup> · ${P(x,k)} = ${x}${B(0)}`,ans:[m*n+k],ex:`(${P(x,m)})<sup>${n}</sup> = ${P(x,m*n)}, затем ${P(x,m*n)} · ${P(x,k)} = ${P(x,m*n+k)}`}},
+()=>{const b=pick([-2,-3,-5]),m=r(2,6),n=r(2,5);return{q:`(${PN(b,m)})<sup>${n}</sup> = (${fmt(b)})${B(0)}`,ans:[m*n],ex:`(${fmt(b)})<sup>${m}·${n}</sup> = ${PN(b,m*n)}`}},
+()=>{const[p,q]=pick(FRS),m=r(2,6),n=r(2,5);return{q:`${BIG(PF(p,q,m),n)} = ${PF(p,q,B(0))}`,ans:[m*n],ex:`${PF(p,q,`${m}·${n}`)} = ${PF(p,q,m*n)}`}}],
+t:[
+()=>{const x=pick(LET),m=r(2,5),n=r(3,5);return{q:`(${P(x,m)})<sup>${n}</sup> = ${P(x,m+n)}`,ans:false,ex:`Показатели перемножаются: (${P(x,m)})<sup>${n}</sup> = ${P(x,m*n)}`}},
+()=>{const x=pick(LET),m=r(2,7);return{q:`${P(x,m)} · ${P(x,m)} = (${P(x,m)})<sup>2</sup>`,ans:true,ex:`Обе части равны ${P(x,2*m)}`}},
+()=>{const x=pick(LET),m=r(2,4),n=r(5,7);return{q:`(${P(x,m)})<sup>${n}</sup> = (${P(x,n)})<sup>${m}</sup>`,ans:true,ex:`Обе части равны ${P(x,m*n)}, ведь ${m} · ${n} = ${n} · ${m}`}}]},
+
+{name:'Произведение и частное',rule:`(ab)<sup>n</sup> = ${P('a','n')}${P('b','n')}, &nbsp; ${BIG(F('a','b'),'n')} = ${F(P('a','n'),P('b','n'))}`,hint:'В степень возводится каждый множитель: и число, и каждая буква. У дроби — и числитель, и знаменатель.',
+g:[
+()=>{const x=pick(LET),c=pick([2,3,4,5,-2,-3]),a=Math.abs(c),n=a==2?r(2,5):a==3?r(2,4):r(2,3);return{q:`(${fmt(c)}${x})<sup>${n}</sup> = ${I(0)}${P(x,n)}`,ans:[c**n],ex:`(${fmt(c)}${x})<sup>${n}</sup> = ${PN(c,n)} · ${P(x,n)} = ${fmt(c**n)}${P(x,n)}`}},
+()=>{const[a,b]=two(),m=r(1,4),k=r(2,4),n=r(2,4);return{q:`(${Q(a,m)}${P(b,k)})<sup>${n}</sup> = ${a}${B(0)}${b}${B(1)}`,ans:[m*n,k*n],ex:`${a}<sup>${m}·${n}</sup>${b}<sup>${k}·${n}</sup> = ${P(a,m*n)}${P(b,k*n)}`}},
+()=>{const x=pick(LET),neg=r(0,1),c=neg?pick([-2,-3]):r(2,6),n=neg?3:2,m=r(2,5);return{q:`(${fmt(c)}${P(x,m)})<sup>${n}</sup> = ${I(0)}${x}${B(1)}`,ans:[c**n,m*n],ex:`${PN(c,n)} · ${x}<sup>${m}·${n}</sup> = ${fmt(c**n)}${P(x,m*n)}`}},
+()=>{const x=pick(LET),c=r(2,5),n=c<=3?r(2,4):r(2,3);return{q:`${BIG(F(x,c),n)} = ${F(P(x,n),I(0))}`,ans:[c**n],ex:`${F(P(x,n),P(c,n))} = ${F(P(x,n),c**n)}`}},
+()=>{const[p,q]=pick([[2,3],[3,4],[1,5],[2,5],[3,7],[4,5]]),n=r(2,3);return{q:`${PF(p,q,n)} = ${F(I(0),I(1))}`,ans:[p**n,q**n],frac:1,ex:`${F(P(p,n),P(q,n))} = ${F(p**n,q**n)}`}},
+()=>{const x=pick(LET),m=r(2,5),c=r(2,4);return{q:`${BIG(F(P(x,m),c),2)} = ${F(`${x}${B(0)}`,I(1))}`,ans:[2*m,c*c],ex:`${F(`${x}<sup>${m}·2</sup>`,P(c,2))} = ${F(P(x,2*m),c*c)}`}}],
+t:[
+()=>{const x=pick(LET),c=r(2,5),n=r(2,3);return{q:`(${c}${x})<sup>${n}</sup> = ${c}${P(x,n)}`,ans:false,ex:`Число тоже возводится в степень: (${c}${x})<sup>${n}</sup> = ${c**n}${P(x,n)}`}},
+()=>{const n=r(2,6);return{q:`${P(2,n)} · ${P(5,n)} = ${P(10,n)}`,ans:true,ex:`Показатели одинаковые: (2 · 5)<sup>${n}</sup> = ${P(10,n)}`}},
+()=>{const[x,y]=two();return{q:`(${x} + ${y})<sup>2</sup> = ${P(x,2)} + ${P(y,2)}`,ans:false,ex:`Свойство — для произведения, не для суммы. Проверка: (1 + 2)<sup>2</sup> = 9, а 1<sup>2</sup> + 2<sup>2</sup> = 5`}},
+()=>{const x=pick(LET),c=r(2,5);return{q:`${BIG(F(x,c),2)} = ${F(P(x,2),c)}`,ans:false,ex:`Знаменатель тоже возводится в квадрат: ${F(P(x,2),P(c,2))} = ${F(P(x,2),c*c)}`}},
+()=>{const x=pick(LET);return{q:`(−2${x})<sup>2</sup> = −4${P(x,2)}`,ans:false,ex:`(−2)<sup>2</sup> = 4, поэтому (−2${x})<sup>2</sup> = 4${P(x,2)}`}}]},
+
+{name:'Отрицательные основания',rule:`(−a)<sup>n</sup>: n чётное → плюс, n нечётное → минус`,hint:'Сначала знак: чётный показатель даёт плюс, нечётный — минус. Если скобок нет (−3<sup>2</sup>), в степень возводится только число, минус остаётся.',
+g:[
+()=>{const b=r(2,5),n=b==2?r(2,6):b==3?r(2,4):r(2,3);return{q:`(−${b})<sup>${n}</sup> = ${I(0)}`,ans:[(-b)**n],ex:`(−${b})<sup>${n}</sup> = ${mul(`(−${b})`,n)} = ${fmt((-b)**n)}: показатель ${n%2?'нечётный — минус':'чётный — плюс'}`}},
+()=>{const b=r(2,5),n=b==2?r(2,6):b==3?r(2,4):r(2,3);return{q:`−${P(b,n)} = ${I(0)}`,ans:[-(b**n)],ex:`Скобок нет, в степень возводится только ${b}: −${P(b,n)} = −(${mul(b,n)}) = ${fmt(-(b**n))}`}},
+()=>{const n=r(10,99);return{q:`(−1)<sup>${n}</sup> = ${I(0)}`,ans:[n%2?-1:1],ex:`${n} — ${n%2?'нечётное число, значит, −1':'чётное число, значит, 1'}`}},
+()=>{const d=pick([2,3]),n=r(2,d==2?5:3),s=n%2?-1:1;return{q:`${BIG('−'+F(1,d),n)} = ${F(I(0),I(1))}`,ans:[s,d**n],frac:1,ex:`${n%2?'Нечётный показатель — минус':'Чётный показатель — плюс'}: ${s<0?'−':''}${F(1,d**n)}`}},
+()=>{const b=pick([-2,-3]),s=r(4,b==-2?7:5),m=r(2,s-2),n=s-m;return{q:`${PN(b,m)} · ${PN(b,n)} = ${I(0)}`,ans:[b**s],ex:`${PN(b,m)} · ${PN(b,n)} = ${PN(b,s)} = ${fmt(b**s)}`}},
+()=>{const x=pick(LET),n=r(2,3),c=r(2,3);return{q:`(−${c}${x})<sup>${n}</sup> = ${I(0)}${P(x,n)}`,ans:[(-c)**n],ex:`(−${c})<sup>${n}</sup> = ${fmt((-c)**n)}, поэтому (−${c}${x})<sup>${n}</sup> = ${fmt((-c)**n)}${P(x,n)}`}}],
+t:[
+()=>{const x=pick(LET),n=2*r(1,4);return{q:`(−${x})<sup>${n}</sup> = ${P(x,n)}`,ans:true,ex:`Показатель ${n} чётный — минус пропадает`}},
+()=>{const x=pick(LET),n=2*r(1,3)+1;return{q:`(−${x})<sup>${n}</sup> = ${P(x,n)}`,ans:false,ex:`Показатель ${n} нечётный — минус остаётся: (−${x})<sup>${n}</sup> = −${P(x,n)}`}},
+()=>{const b=r(2,5);return{q:`−${P(b,2)} = ${b*b}`,ans:false,ex:`−${P(b,2)} = −(${b} · ${b}) = −${b*b}. А вот (−${b})<sup>2</sup> = ${b*b}`}},
+()=>({q:`(−2)<sup>4</sup> = −16`,ans:false,ex:`(−2)<sup>4</sup> = 16: показатель чётный. А −2<sup>4</sup> = −16`}),
+()=>{const n=2*r(5,40)+1;return{q:`(−1)<sup>${n}</sup> = −1`,ans:true,ex:`${n} — нечётное число`}}]},
+
+{name:'Десятичные дроби',rule:`(0,2)<sup>3</sup> = 0,2 · 0,2 · 0,2 = 0,008`,hint:'Перемножь как целые числа, а потом отдели запятой столько знаков, сколько их во всех множителях вместе.',
+g:[
+()=>{const[d,K]=pick([[0.1,4],[0.2,3],[0.3,3],[0.5,4],[0.4,2],[1.1,2],[1.2,2],[1.5,2],[0.6,2],[0.7,2]]),n=r(2,K);return{q:`${PN(d,n)} = ${I(0)}`,ans:[d**n],ex:`${PN(d,n)} = ${mul(fmt(d),n)} = ${fmt(d**n)}`}},
+()=>{const d=pick([0.1,0.2,0.5,0.3]),n=d==0.1?r(2,4):r(2,3);return{q:`${PN(-d,n)} = ${I(0)}`,ans:[(-d)**n],ex:`${PN(-d,n)} = ${mul(`(${fmt(-d)})`,n)} = ${fmt((-d)**n)}`}},
+()=>{const[d,k,p]=pick([[0.2,5,1],[0.5,2,1],[0.25,4,1],[0.125,8,1],[2.5,4,10],[0.5,6,3],[0.2,15,3]]),n=p==1?r(4,9):r(2,p==10?4:3);return{q:`${PN(d,n)} · ${PN(k,n)} = ${I(0)}`,ans:[p**n],ex:`Показатели одинаковые: (${fmt(d)} · ${k})<sup>${n}</sup> = ${PN(p,n)} = ${fmt(p**n)}`}},
+()=>{const d=pick([0.3,1.2,0.5,1.1,0.2]),m=r(5,9),k=r(1,2);return{q:`${PN(d,m)} : ${PN(d,m-k)} = ${I(0)}`,ans:[d**k],ex:`(${fmt(d)})<sup>${m}−${m-k}</sup> = ${PN(d,k)} = ${fmt(d**k)}`}},
+()=>{const x=pick(LET),d=pick([0.2,0.3,0.5,1.2]),n=2;return{q:`(${fmt(d)}${x})<sup>${n}</sup> = ${I(0)}${P(x,n)}`,ans:[d**n],ex:`${PN(d,n)} = ${fmt(d**n)}, поэтому (${fmt(d)}${x})<sup>${n}</sup> = ${fmt(d**n)}${P(x,n)}`}}],
+t:[
+()=>({q:`(0,2)<sup>2</sup> = 0,4`,ans:false,ex:`(0,2)<sup>2</sup> = 0,2 · 0,2 = 0,04 (два знака после запятой)`}),
+()=>({q:`(0,1)<sup>3</sup> = 0,001`,ans:true,ex:`0,1 · 0,1 · 0,1 = 0,001`}),
+()=>({q:`(0,3)<sup>2</sup> = 0,9`,ans:false,ex:`(0,3)<sup>2</sup> = 0,09`}),
+()=>({q:`(1,1)<sup>2</sup> = 1,21`,ans:true,ex:`11 · 11 = 121, два знака после запятой: 1,21`}),
+()=>({q:`(−0,5)<sup>2</sup> = −0,25`,ans:false,ex:`Показатель чётный: (−0,5)<sup>2</sup> = 0,25`})]},
+
+{name:'Вычисления',rule:`${P('a',0)} = 1 (a ≠ 0)`,hint:'Сначала упрости по свойствам, и только потом считай число. Любое ненулевое число в нулевой степени равно 1.',
+g:[
+()=>{const c=pick([r(2,999),-r(2,99),0.5,1.7]);return{q:`${PN(c,0)} = ${I(0)}`,ans:[1],ex:`Любое число, кроме нуля, в нулевой степени равно 1`}},
+()=>{const[b,K]=pick([[2,6],[3,4],[5,3],[10,3]]),k=r(1,K),m=r(3,9),n=r(3,9);return{q:`${P(b,m)} · ${P(b,n)} : ${P(b,m+n-k)} = ${I(0)}`,ans:[b**k],ex:`${b}<sup>${m}+${n}−${m+n-k}</sup> = ${P(b,k)} = ${b**k}`}},
+()=>{const[b,K]=pick([[2,6],[3,4],[5,3],[-2,5]]),m=r(2,4),n=r(2,4),k=Math.min(r(1,K),m*n-1);return{q:`(${PN(b,m)})<sup>${n}</sup> : ${PN(b,m*n-k)} = ${I(0)}`,ans:[b**k],ex:`${b<0?`(${fmt(b)})`:b}<sup>${m}·${n}−${m*n-k}</sup> = ${PN(b,k)} = ${fmt(b**k)}`}},
+()=>{const[a,b]=pick([[2,5],[4,25],[20,5]]),m=r(2,3);return{q:`${P(a,m)} · ${P(b,m)} = ${I(0)}`,ans:[(a*b)**m],ex:`(${a} · ${b})<sup>${m}</sup> = ${P(a*b,m)} = ${(a*b)**m}`}},
+()=>{const[p,q]=pick([[3,4],[2,3],[2,5],[1,3]]),m=r(5,9);return{q:`${PF(p,q,m)} : ${PF(p,q,m-2)} = ${F(I(0),I(1))}`,ans:[p*p,q*q],frac:1,ex:`${PF(p,q,`${m}−${m-2}`)} = ${PF(p,q,2)} = ${F(p*p,q*q)}`}},
+()=>{const[p,q]=pick([[2,3],[3,4],[2,5],[3,7]]),n=r(3,9);return{q:`${PF(p,q,n)} · ${PF(q,p,n)} = ${I(0)}`,ans:[1],ex:`${BIG(`${F(p,q)} · ${F(q,p)}`,n)} = ${P(1,n)} = 1`}}],
+t:[
+()=>{const c=r(2,99);return{q:`${P(c,0)} = 0`,ans:false,ex:`${P(c,0)} = 1`}},
+()=>{const n=r(5,99);return{q:`${P(1,n)} = 1`,ans:true,ex:`Сколько ни умножай 1 на себя, получится 1`}},
+()=>{const k=r(2,6);return{q:`${P(2,k)} + ${P(2,k)} = ${P(2,k+1)}`,ans:true,ex:`${P(2,k)} + ${P(2,k)} = 2 · ${P(2,k)} = ${P(2,k+1)}`}},
+()=>{const b=r(2,5),k=r(3,5);return{q:`${P(b,k)} = ${b*k}`,ans:false,ex:`${P(b,k)} = ${mul(b,k)} = ${b**k}, а не ${b} · ${k}`}}]},
+
+{name:'Смешанные',rule:'Все свойства вместе',hint:'По шагам: степень степени → умножение (сложи показатели) → деление (вычти). Число считай в самом конце.',
+g:[
+()=>{const x=pick(LET),m=r(2,4),n=r(2,4),k=r(1,6),t=m*n+k,p=r(2,t-1);return{q:`(${P(x,m)})<sup>${n}</sup> · ${Q(x,k)} : ${P(x,p)} = ${x}${B(0)}`,ans:[t-p],ex:`${x}<sup>${m}·${n}+${k}−${p}</sup> = ${P(x,t-p)}`}},
+()=>{const x=pick(LET),a=r(2,8),b=r(2,8),c=r(2,a+b-1);return{q:`${F(`${P(x,a)} · ${P(x,b)}`,P(x,c))} = ${x}${B(0)}`,ans:[a+b-c],ex:`${x}<sup>${a}+${b}−${c}</sup> = ${P(x,a+b-c)}`}},
+()=>{const x=pick(LET),m=r(2,5),n=r(2,4),t=m*n,k=r(1,Math.floor((t-1)/2)),p=r(1,t-1-k);return{q:`${F(`(${P(x,m)})<sup>${n}</sup>`,`${Q(x,k)} · ${Q(x,p)}`)} = ${x}${B(0)}`,ans:[t-k-p],ex:`${x}<sup>${m}·${n}−${k}−${p}</sup> = ${P(x,t-k-p)}`}},
+()=>{const b=pick([2,3]),d=b==2?r(1,5):r(1,3),k=r(2,4),s=2*k+d,m=r(1,s-1),n=s-m;return{q:`${F(`${Q(b,m)} · ${Q(b,n)}`,`(${P(b,k)})<sup>2</sup>`)} = ${I(0)}`,ans:[b**d],ex:`${b}<sup>${m}+${n}−${k}·2</sup> = ${P(b,d)} = ${b**d}`}},
+()=>{const m=r(2,3),t=2*m,k=r(Math.max(2,t-5),t-1);return{q:`(${PN(-2,m)})<sup>2</sup> : ${PN(-2,k)} = ${I(0)}`,ans:[(-2)**(t-k)],ex:`(−2)<sup>${m}·2−${k}</sup> = ${PN(-2,t-k)} = ${fmt((-2)**(t-k))}`}},
+()=>{const m=r(3,9),k=r(1,4);return{q:`${PN(0.5,m)} · ${P(2,m+k)} = ${I(0)}`,ans:[2**k],ex:`${P(2,m+k)} = ${P(2,m)} · ${P(2,k)}; (0,5 · 2)<sup>${m}</sup> · ${P(2,k)} = 1 · ${P(2,k)} = ${2**k}`}}],
+t:[()=>{const L=LV[r(0,6)];return pick(L.t)()}]}
+];
+
+let st={lv:0,done:0,count:0,first:0,tried:0,tries:0,hint:false,task:null,retry:[],errs:[],best:Array(LV.length).fill(null),lock:false};
+try{const s=JSON.parse(localStorage.getItem('pow7-v2')||'{}');if(Array.isArray(s.best))s.best.forEach((v,i)=>{if(i<LV.length)st.best[i]=v})}catch(e){}
+const save=()=>{try{localStorage.setItem('pow7-v2',JSON.stringify({best:st.best}))}catch(e){}};
+
+$('rules').innerHTML=LV.slice(0,7).map(l=>`<div><span class="m">${l.rule}</span><small>${l.hint}</small></div>`).join('');
+
+function drawMap(){$('map').innerHTML=LV.map((l,i)=>`<button data-l="${i}" aria-current="${i==st.lv}">${i+1}. ${l.name}<small>${st.best[i]==null?'не пройден':'лучший результат '+st.best[i]+'%'}</small></button>`).join('')}
+function drawProg(){
+  const extra=st.retry.length?` · на повтор: ${st.retry.length}`:'';
+  $('prog').textContent=`решено ${Math.min(st.done,GOAL)} из ${GOAL}${extra}`;
+  $('bar').firstElementChild.style.width=Math.min(100,st.done/GOAL*100)+'%';
+}
+function startLevel(i){
+  Object.assign(st,{lv:i,done:0,count:0,first:0,tried:0,retry:[],errs:[],lock:false,task:null});
+  $('lname').textContent=`Уровень ${i+1}. ${LV[i].name}`;
+  drawMap();drawProg();newTask();
+}
+function make(kind,i){const L=LV[st.lv];const t=(kind=='t'?L.t:L.g)[i]();t.kind=kind;t.i=i;t.tf=kind=='t';return t}
+function newTask(){
+  const L=LV[st.lv];st.count++;let t;
+  const due=st.retry.findIndex(x=>x.due<=st.count);
+  const must=st.done>=GOAL&&st.retry.length;
+  if(due>=0||must){const x=st.retry.splice(due>=0?due:0,1)[0];t=make(x.kind,x.i);t.again=true}
+  else{let n=0;do{const tf=Math.random()<.25;t=make(tf?'t':'g',r(0,(tf?L.t:L.g).length-1));n++}while(n<20&&st.task&&(t.q===st.task.q||(t.kind===st.task.kind&&t.i===st.task.i)))}
+  st.task=t;st.tries=0;st.hint=false;st.tried++;
+  $('q').innerHTML='<div>'+(t.again?'<span class="tfq">Похожее на задание с ошибкой</span>':t.tf?'<span class="tfq">Верно или неверно?</span>':'')+t.q+'</div>';
+  $('fb').className='';$('fb').innerHTML='';
+  $('act').innerHTML=t.tf
+    ?`<button class="pri" data-a="1">Верно</button><button class="pri" data-a="0">Неверно</button>`
+    :`<button class="pri" id="chk">Проверить</button><button class="sec" id="hnt">Подсказка</button>`;
+  drawProg();
+  const f=$('q').querySelector('.in');if(f)f.focus({preventScroll:true});
+}
+function fb(cls,html){$('fb').className='show '+cls;$('fb').innerHTML=html}
+function nextBtn(){$('act').innerHTML=`<button class="pri" id="nxt">Дальше →</button>`;$('nxt').focus({preventScroll:true})}
+function fail(){
+  st.retry.push({kind:st.task.kind,i:st.task.i,due:st.count+3});
+  st.errs.push(st.task.tf?`${st.task.q} — ${st.task.ans?'верно':'неверно'}`:st.task.ex);
+}
+function right(){
+  if(st.tries==0&&!st.task.again)st.first++;
+  st.done++;
+  fb('ok',`<b>Верно!</b><span class="m">${st.task.ex}</span>`);
+  if(st.done>=GOAL&&!st.retry.length){st.lock=true;drawProg();$('act').innerHTML=`<button class="pri" id="fin">Итоги уровня</button>`;$('fin').focus()}
+  else{drawProg();nextBtn()}
+}
+const num=s=>Number(s.replace(/[−–]/g,'-').replace(',','.'));
+const eq=(a,b)=>Math.abs(a-b)<1e-9*Math.max(1,Math.abs(b));
+function check(){
+  if(st.lock||st.task.tf)return;
+  const ins=[...$('q').querySelectorAll('.in')].sort((a,b)=>a.dataset.k-b.dataset.k);
+  const vals=ins.map(i=>i.value.trim());
+  if(vals.some(v=>v==='')){fb('',`Заполни все окошки.`);return}
+  const nv=vals.map(num);
+  if(nv.some(isNaN)){fb('','В окошко нужно вписать число: например, 8, −27 или 0,04.');return}
+  let ok;
+  if(st.task.frac){const good=nv[1]!==0&&eq(nv[0]/nv[1],st.task.ans[0]/st.task.ans[1]);ok=[good,good]}
+  else ok=nv.map((v,i)=>eq(v,st.task.ans[i]));
+  ins.forEach((el,i)=>{el.classList.remove('bad','good');void el.offsetWidth;el.classList.add(ok[i]?'good':'bad')});
+  if(ok.every(Boolean)){ins.forEach(el=>el.disabled=true);right();return}
+  st.tries++;
+  if(st.tries==1){fb('no',`<b>Не совсем. Попробуй ещё раз.</b>${LV[st.lv].hint}`);ins[ok.indexOf(false)].select()}
+  else{ins.forEach((el,i)=>{el.value=fmt(st.task.ans[i]);el.disabled=true;el.className='in good'});fb('no',`<b>Правильный ответ (такое задание ещё вернётся):</b><span class="m">${st.task.ex}</span>`);fail();drawProg();nextBtn()}
+}
+function tf(a){
+  if(st.lock)return;
+  if(a===st.task.ans){right();return}
+  st.tries++;fail();drawProg();
+  fb('no',`<b>Наоборот: это ${st.task.ans?'верно':'неверно'}.</b><span class="m">${st.task.ex}</span>`);nextBtn();
+}
+function finish(){
+  const pct=Math.round(st.first/st.tried*100);
+  st.best[st.lv]=Math.max(st.best[st.lv]??0,pct);save();drawMap();
+  const last=st.lv==LV.length-1;
+  $('ovh').textContent=`Уровень ${st.lv+1} пройден`;
+  $('ovp').textContent=`С первой попытки: ${st.first} из ${st.tried} (${pct}%).`+(st.errs.length?' Где были ошибки:':' Ошибок не было.');
+  $('ovl').innerHTML=st.errs.map(e=>`<li>${e}</li>`).join('');
+  $('ovb').innerHTML=(last?'':`<button class="pri" data-go="${st.lv+1}">Следующий уровень</button>`)+`<button class="sec" data-go="${st.lv}">Пройти ещё раз</button>`;
+  $('ov').hidden=false;$('ovb').querySelector('button').focus();
+}
+
+$('map').addEventListener('click',e=>{const b=e.target.closest('button');if(b)startLevel(+b.dataset.l)});
+$('act').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id=='chk')check();else if(b.id=='nxt')newTask();else if(b.id=='fin')finish();
+  else if(b.id=='hnt'){st.hint=true;fb('',`<b>Подсказка</b>${LV[st.lv].hint}<br><span class="m">${LV[st.lv].rule}</span>`);const f=$('q').querySelector('.in');if(f)f.focus()}
+  else if(b.dataset.a)tf(b.dataset.a=='1')});
+$('ovb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('ov').hidden=true;startLevel(+b.dataset.go)});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||!$('ov').hidden)return;
+  if($('nxt')){e.preventDefault();newTask()}else if($('fin')){e.preventDefault();finish()}
+  else if(e.target.classList.contains('in')){e.preventDefault();check()}
+});
+
+startLevel(0);
+}
+</script>
+</body>
+</html>
